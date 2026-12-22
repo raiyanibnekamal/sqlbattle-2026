@@ -978,7 +978,23 @@
     try {
       const response = await fetch('/api/teams');
       if (!response.ok) throw new Error('Could not load MySQL teams');
-      const teams = await response.json();
+      let teams = await response.json();
+      const localTeams = getTeams();
+
+      // One-time migration: if MySQL is empty, promote existing browser/admin
+      // records to the database before making MySQL the source of truth.
+      if (teams.length === 0 && localTeams.length > 0) {
+        const migrationResponse = await fetch('/api/teams', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(localTeams)
+        });
+        if (!migrationResponse.ok) {
+          throw new Error('Could not migrate browser data to MySQL');
+        }
+        teams = await migrationResponse.json();
+      }
+
       localStorage.setItem(CONFIG.STORAGE_KEYS.TEAMS, JSON.stringify(teams));
       updateHeroStats();
       if (global.SQLBattle && global.SQLBattle.Admin && typeof global.SQLBattle.Admin.refresh === 'function') {

@@ -1,162 +1,145 @@
-# SQL Battle 2026 — Registration & Judge Panel Site
+# SQL Battle 2026
 
-A complete, zero-build, single-page registration website and client-side Judge Panel for an inter-university **SQL Query & Database Design Contest**, built with pure **HTML5, CSS3, and Vanilla JavaScript (ES2020+)**.
+<div align="center">
+
+**An inter-university SQL Query & Database Design contest platform**
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-7C3AED?style=for-the-badge&logo=github-pages&logoColor=white)](https://raiyanibnekamal.github.io/sqlbattle-2026/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+
+<br />
+
+**[Live Website](https://raiyanibnekamal.github.io/sqlbattle-2026/)** ·
+**[Report a Bug](https://github.com/raiyanibnekamal/sqlbattle-2026/issues)** ·
+**[Request a Feature](https://github.com/raiyanibnekamal/sqlbattle-2026/issues/new)**
+
+</div>
 
 ---
+
+## About
+
+**SQL Battle 2026** is a polished, responsive registration and judge-management platform for an inter-university database contest. Participants can register teams, choose tracks and brackets, complete team details, check registration status, and reprint their QR slip.
+
+The judge panel provides team management, check-in tracking, status updates, announcements, and CSV/JSON import/export tools.
+
+## Features
+
+- Responsive dark and light themes
+- Team registration with live, accessible validation
+- Speed Query and Database Design competition tracks
+- Beginner and Advanced brackets
+- Public team status lookup and QR slip reprint
+- Judge panel with team search and venue check-in
+- Team approval, rejection, and attendance workflows
+- CSV, JSON, and spreadsheet-style exports
+- MySQL-backed API with browser-local fallback storage
+- Automatic countdown and live registration statistics
+- Keyboard shortcut: `Ctrl/Cmd + Shift + J`
+
+## Live Demo
+
+The static GitHub Pages demo is available at:
+
+**https://raiyanibnekamal.github.io/sqlbattle-2026/**
+
+> GitHub Pages hosts the browser-only demo. Persistent MySQL registration requires the Node.js server and a local MySQL instance described below.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Node.js, Express |
+| Database | MySQL 8 |
+| Deployment | GitHub Pages / Local Node.js |
+| Export tools | PapaParse |
+| Notifications | Canvas Confetti, EmailJS-compatible integration |
 
 ## Project Structure
 
 ```text
 sqlbattle-2026/
-├── index.html          # Single page — Hero, Tracks, Sample SQL, Prizes, Registration, FAQ, Sponsors, Footer, Judge Panel
-├── styles.css          # Dark/light theme variables, glassmorphism cards, floating labels, responsive & print styles
-├── app.js              # Registration logic, live validation, MySQL sync, localStorage cache, QR slip
-├── admin.js            # Judge Panel SHA-256 gate, Teams CRUD & bulk ops, Broadcasts, CSV/JSON/XLS Export & PapaParse Import
-├── validators.js       # Reusable Gmail/university email, BD phone (+880), team name, student ID, XSS escape, and SHA-256 helpers
-├── config.js           # Editable constants (contest date, prizes, universities, MAX_TEAMS, admin hash, EmailJS keys)
-├── assets/
-│   └── logo.svg        # Custom geometric database + lightning SVG logo
-└── README.md           # Setup, customization, EmailJS, SMS proxy, and limitations
+├── index.html                 # Main single-page website
+├── styles.css                 # Themes and responsive design
+├── app.js                     # Registration and public status logic
+├── admin.js                   # Judge panel workflows
+├── validators.js              # Reusable form validation helpers
+├── config.js                  # Contest and site configuration
+├── server.js                  # Express API and MySQL integration
+├── assets/logo.svg            # Brand logo
+├── scripts/start-local-mysql.ps1
+├── package.json
+└── .github/workflows/pages.yml
 ```
 
----
+## Run Locally
 
-## How to Run
+### Static demo
 
-The static demo can run without a backend. Persistent MySQL storage requires Node.js and MySQL Server.
-
-### Option 1 — Open Directly (`file://`)
-Double-click `index.html` in your file explorer, or drag it into Chrome, Firefox, Safari, or Edge.
-
-### Option 2 — Local HTTP Server (Recommended for full browser security features)
 ```bash
-cd sqlbattle-2026
+python -m http.server 8080
+```
+
+Open `http://localhost:8080`.
+
+### Full demo with MySQL
+
+Requirements: Node.js and MySQL 8.
+
+```bash
 npm install
-# On the configured Windows workstation, start its loopback-only MySQL instance
 npm run db:start
-# Copy .env.example to .env and set the connection values
+copy .env.example .env
 npm start
-# Open http://localhost:8080
 ```
 
-For another MySQL installation, create the database and a database-scoped application user before starting the server:
+Update `.env` with your local database credentials:
 
-```sql
-CREATE DATABASE sqlbattle2026 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'sqlbattle_app'@'127.0.0.1' IDENTIFIED BY 'use-a-unique-local-password';
-GRANT ALL PRIVILEGES ON sqlbattle2026.* TO 'sqlbattle_app'@'127.0.0.1';
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3308
+DB_NAME=sqlbattle2026
+DB_USER=sqlbattle_app
+DB_PASSWORD=replace_with_a_local_database_password
+PORT=8080
 ```
 
-Set the matching values in `.env`. The server creates the `teams` and `team_members` tables in the configured database on startup. Keep `.env` local and never commit database credentials. The local `db:start` helper uses a separately initialized MySQL 8 data directory under `%LOCALAPPDATA%` and listens only on `127.0.0.1:3308`; for the static demo only, use `py -m http.server 8080`, where MySQL persistence is unavailable.
+Then open `http://localhost:8080`.
 
----
+## Judge Panel
 
-## Key Architectural Decisions
+The demo credentials are:
 
-- **Classic `<script defer>` + `window.SQLBattle` namespace (instead of `<script type="module">`)**: Browsers block ES module imports over `file://` due to CORS policy. Using classic deferred scripts keeps the code cleanly split into `config.js`, `validators.js`, `app.js`, and `admin.js` while guaranteeing zero-error execution on both `file://` and `http://localhost`.
-- **SHA-256 with Web Crypto + Pure-JS Fallback**: `validators.js` uses `crypto.subtle.digest('SHA-256', ...)` in secure contexts (`https://`, `http://localhost`) and falls back to an embedded pure-JS SHA-256 implementation when opened over `file://` in browsers that restrict `crypto.subtle`.
-- **QR Code Generation**: Uses `https://api.qrserver.com/v1/create-qr-code/` encoding `{ "id": "SQLB-2026-XXXX", "teamName": "..." }` to keep the bundle zero-dependency.
-
----
-
-## Customization Guide
-
-Open `config.js` to customize:
-- `CONTEST_DATE`: Set an ISO 8601 timestamp (e.g. `'2026-12-15T09:00:00+06:00'`). Defaults to 60 days from now.
-- `MAX_TEAMS`: Registration seat cap (default `100`).
-- `PRIZES` & `FRESHER_PRIZE`: Podium amounts, extras, and Best Fresher Team callout.
-- `UNIVERSITIES`, `DEPARTMENTS`, `SQL_DIALECTS`, `TSHIRT_SIZES`: Dropdown & datalist options.
-
----
-
-## Changing the Judge Panel Password
-
-Default demo credentials: **`judge`** / **`sqlbattle2026`**
-
-Only the SHA-256 hash of `username:password` is stored in `config.js` (`ADMIN_CREDS_HASH`). To change it:
-
-### Using Python
-```bash
-python3 -c "import hashlib; print(hashlib.sha256(b'youruser:yourNewPassword').hexdigest())"
+```text
+Username: judge
+Password: sqlbattle2026
 ```
 
-### Using Node.js
-```bash
-node -e "console.log(require('crypto').createHash('sha256').update('youruser:yourNewPassword').digest('hex'))"
-```
+Open the panel with the navigation shortcut or press `Ctrl/Cmd + Shift + J`.
 
-### Using macOS / Linux Terminal
-```bash
-printf '%s' 'youruser:yourNewPassword' | shasum -a 256
-```
+## Configuration
 
-Copy the resulting 64-character hex string into `ADMIN_CREDS_HASH` inside `config.js` and remove the demo hint text in `index.html` before production deployment.
+Edit `config.js` to change:
 
----
+- Contest date and countdown
+- Team capacity
+- Prize categories
+- Universities and departments
+- SQL dialect options
+- T-shirt sizes
+- Payment methods
+- Judge credentials hash
+- EmailJS settings
 
-## Configuring EmailJS (Broadcast Emails)
+## Security Notice
 
-1. Create a free account at [EmailJS](https://www.emailjs.com/) and connect a Gmail/SMTP service.
-2. Create an email template with variables: `{{subject}}`, `{{message}}`, and `{{bcc_emails}}`.
-3. Paste your keys into `config.js`:
-   ```js
-   const EMAILJS = {
-     serviceId: 'service_xxxxxxx',
-     templateId: 'template_xxxxxxx',
-     publicKey: 'your_public_key'
-   };
-   ```
-4. When any of these strings are empty, the **Announcements** tab automatically switches to **Manual Mode** (`mailto:` BCC link + one-click **Copy all emails** button).
+The judge login and `/api/teams` endpoint are intended for local demonstration use. Before public deployment, replace client-side authentication with server-side sessions, authorization middleware, password hashing, and environment-managed secrets.
 
----
+## License
 
-## SMS Proxy Setup (Google Apps Script Snippet)
-
-Direct browser calls to SMS gateways (SSLWireless, BulkSMSBD, Twilio) fail due to CORS and exposed API keys. Use a lightweight **Google Apps Script Web App** as a free proxy:
-
-```javascript
-// Deploy as Web App (Execute as: Me, Who has access: Anyone)
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents);
-  // Verify a shared secret before sending
-  if (payload.secret !== 'REPLACE_WITH_SHARED_SECRET') {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  const response = UrlFetchApp.fetch('https://smsplus.sslwireless.com/api/v3/send-sms/bulk', {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({
-      api_token: PropertiesService.getScriptProperties().getProperty('SMS_API_TOKEN'),
-      sid: 'SQLBATTLE',
-      msisdn: payload.phones, // Array of +8801XXXXXXXXX strings
-      sms: payload.message,
-      batch_csms_id: 'SQLB_' + Date.now()
-    })
-  });
-
-  return ContentService.createTextOutput(response.getContentText())
-    .setMimeType(ContentService.MimeType.JSON);
-}
-```
-
-Until a proxy is connected, use the built-in **Copy all phone numbers** and **Copy message + numbers** buttons in Tab 2 to paste directly into SSLWireless, BulkSMSBD, or Twilio.
-
----
-
-## Known Limitations
-
-- **Local-Only Admin State**: Registration records sync to MySQL when served by `server.js`; browser storage remains a cache. Announcements and judge-panel login state are still browser-local.
-- **Client-Side Auth Gate**: The Judge Panel protects against casual visitors via SHA-256 hashing and `sessionStorage`, but true multi-user admin security requires server-side authentication.
-- **Local Development Backend**: The `/api/teams` endpoint has no server-side authentication and is intended for local development, not public deployment.
-- **Offline CDN Assets**: Confetti, Google Fonts, QR images (`api.qrserver.com`), PapaParse, and EmailJS load from public CDNs. The site degrades gracefully offline (including a built-in fallback CSV parser and system font fallbacks).
-
----
-
-## Added Production Enhancements (Single-Page)
-
-- **Payment Method & TrxID Validation**: Supports `Pay at Venue`, `bKash`, `Nagad`, and `Rocket` (configurable in `config.js`), enforcing alphanumeric TrxID validation for mobile banking.
-- **Public Team Status & Slip Reprint Modal**: Registered teams can click **Check Status / Reprint Slip** and look up their approval/check-in status by Team ID (`SQLB-2026-XXXX`) or Leader Gmail to reprint their QR slip anytime.
-- **Venue Check-In Tracker**: Judges can toggle one-click attendance check-in (`📍` / `🟢`) per team in Tab 1 with a live Checked-In counter.
-- **Keyboard Shortcut**: Press `Ctrl+Shift+J` (or `Cmd+Shift+J` on macOS) anywhere on the page to open the Judge Panel.
+Add an appropriate open-source license before using this repository publicly in production.

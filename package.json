@@ -1,0 +1,15 @@
+{
+  "name": "sqlbattle-2026",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "db:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps1"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

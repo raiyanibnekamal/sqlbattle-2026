@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SQL Battle 2026 — Inter-University SQL Query & Database Design Contest. Register your team now.">
+  <title>SQL Battle 2026 — SQL Query &amp; Database Design Contest</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- External CDNs (all gracefully degraded if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- App scripts (classic defer for full file:// + http:// compatibility) -->
+  <script defer src="config.js"></script>
+  <script defer src="validators.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- 1. HEADER / NAVBAR -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#about" class="brand" aria-label="SQL Battle 2026 Home">
+        <img src="assets/logo.svg" alt="" width="36" height="36" class="brand-logo">
+        <span class="brand-text">SQL Battle <span class="brand-year">2026</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#tracks" class="nav-link">Tracks</a>
+        <a href="#prizes" class="nav-link">Prizes</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme" title="Toggle dark/light theme">
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+        <a href="#register" class="btn btn-primary btn-sm nav-cta">Register</a>
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. HERO -->
+    <section id="about" class="hero-section">
+      <div class="container hero-content reveal">
+        <div class="hero-badge mono">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>INTER-UNIVERSITY DATABASE CONTEST &bull; SEASON 2026</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">SQL Battle <span class="gradient-text">2026</span></h1>
+        <p class="hero-tagline" id="hero-tagline">Think in queries. Win in milliseconds.</p>
+        <p class="hero-subtitle">
+          Put your relational thinking, indexing intuition, and analytical SQL speed to the test against top university teams across Bangladesh.
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-grid" role="timer" aria-label="Countdown to SQL Battle 2026">
+          <div class="countdown-box glass-card">
+            <span class="countdown-val mono" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box glass-card">
+            <span class="countdown-val mono" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box glass-card">
+            <span class="countdown-val mono" id="cd-mins">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-box glass-card">
+            <span class="countdown-val mono" id="cd-secs">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Live Stat Badges -->
+        <div class="hero-stats">
+          <div class="stat-pill glass-card">
+            <span class="stat-label">Teams Registered</span>
+            <strong class="stat-value mono" id="stat-registered">0</strong>
+          </div>
+          <div class="stat-pill glass-card">
+            <span class="stat-label">Seats Left</span>
+            <strong class="stat-value mono accent-text" id="stat-seats-left">100</strong>
+          </div>
+          <div class="stat-pill glass-card">
+            <span class="stat-label">Prize Pool</span>
+            <strong class="stat-value mono" id="stat-prize-pool">BDT 65,000+</strong>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#register" class="btn btn-primary btn-lg">Register Your Team &rarr;</a>
+          <a href="#sample" class="btn btn-ghost btn-lg">View Sample Query</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRACKS -->
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">// COMPETITION TRACKS</span>
+          <h2 class="section-title">Choose Your Arena</h2>
+          <p class="section-desc">Compete in one track or push your team to the limit in both.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card glass-card reveal">
+            <div class="track-icon" aria-hidden="true">⚡</div>
+            <div class="track-meta mono">90 MIN &bull; LIVE JUDGE</div>
+            <h3 class="track-title">Speed Query Battle</h3>
+            <p class="track-body">
+              Solve 8 progressively harder analytical SQL problems on real multi-million-row datasets. Scored on correctness, query execution latency, and clean relational logic.
+            </p>
+            <ul class="track-list">
+              <li>Window functions, recursive CTEs &amp; complex joins</li>
+              <li>Sub-second query tuning &amp; index-aware predicates</li>
+              <li>Supports PostgreSQL 16 &amp; MySQL 8.0 environments</li>
+            </ul>
+          </article>
+
+          <article class="track-card glass-card reveal">
+            <div class="track-icon" aria-hidden="true">🗂️</div>
+            <div class="track-meta mono">120 MIN &bull; SCHEMA &amp; DEFENSE</div>
+            <h3 class="track-title">Database Design</h3>
+            <p class="track-body">
+              Architect an end-to-end relational schema from an ambiguous real-world business brief. Defend normalization trade-offs, constraints, partitioning, and indexing choices.
+            </p>
+            <ul class="track-list">
+              <li>ERD modeling, 3NF/BCNF &amp; intentional denormalization</li>
+              <li>Composite indexes, foreign keys &amp; transaction safety</li>
+              <li>Judged by senior database engineers &amp; faculty</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SAMPLE CHALLENGE -->
+    <section id="sample" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">// SAMPLE CHALLENGE</span>
+          <h2 class="section-title">Taste the Query Arena</h2>
+          <p class="section-desc">Find the top 2 highest-scoring teams per university using a window function with tie-safe ranking.</p>
+        </div>
+
+        <div class="terminal-card reveal">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-filename mono">01_top_teams_per_university.sql</span>
+            <button type="button" id="copy-sql-btn" class="btn btn-ghost btn-xs mono">Copy SQL</button>
+          </div>
+          <pre class="terminal-code mono"><code id="sample-sql-code">WITH team_scores AS (
+  SELECT
+    t.team_id,
+    t.team_name,
+    t.university,
+    SUM(s.points) AS total_points,
+    AVG(s.exec_time_ms) AS avg_latency_ms
+  FROM teams t
+  JOIN submissions s ON s.team_id = t.team_id
+  WHERE s.verdict = 'ACCEPTED'
+  GROUP BY t.team_id, t.team_name, t.university
+),
+ranked AS (
+  SELECT
+    *,
+    DENSE_RANK() OVER (
+      PARTITION BY university
+      ORDER BY total_points DESC, avg_latency_ms ASC
+    ) AS uni_rank
+  FROM team_scores
+)
+SELECT university, uni_rank, team_name, total_points, ROUND(avg_latency_ms, 2) AS avg_ms
+FROM ranked
+WHERE uni_rank &lt;= 2
+ORDER BY university, uni_rank;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRIZES -->
+    <section id="prizes" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">// REWARDS &amp; RECOGNITION</span>
+          <h2 class="section-title">Prize Pool</h2>
+          <p class="section-desc">Cash prizes, hardware gear, crests, and verified certificates for top performers.</p>
+        </div>
+
+        <div class="prizes-grid" id="prizes-grid">
+          <!-- Hydrated from config.js (static fallback below for instant render) -->
+        </div>
+
+        <div class="fresher-callout glass-card reveal" id="fresher-callout">
+          <div class="fresher-badge mono">🌟 SPECIAL AWARD</div>
+          <div class="fresher-content">
+            <h3 id="fresher-title">Best Fresher Team — <span class="gradient-text" id="fresher-amount">BDT 5,000</span></h3>
+            <p id="fresher-desc">Awarded to the highest-ranked Beginner bracket (1st–2nd year) team across either track, plus Special Recognition Crest &amp; Certificates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEAM REGISTRATION FORM -->
+    <section id="register" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">// TEAM REGISTRATION</span>
+          <h2 class="section-title">Register Your Squad</h2>
+          <p class="section-desc">Teams of 2–3 currently enrolled university students. Your draft auto-saves as you type.</p>
+          <div style="margin-top:14px;">
+            <button type="button" id="open-status-lookup-btn" class="btn btn-ghost btn-sm mono">🔍 Check Status / Reprint Slip</button>
+          </div>
+        </div>
+
+        <!-- Success Card (Hidden until registration succeeds) -->
+        <div id="registration-success" class="success-card glass-card hidden" aria-live="polite">
+          <div class="success-print-area" id="team-slip-card">
+            <div class="success-header">
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <div>
+                <span class="mono success-tag">REGISTRATION CONFIRMED</span>
+                <h3 class="success-title">Welcome to SQL Battle 2026!</h3>
+              </div>
+            </div>
+
+            <div class="success-body">
+              <div class="success-details">
+                <div class="team-id-box">
+                  <span class="team-id-label">Assigned Team ID</span>
+                  <div class="team-id-row">
+                    <strong class="team-id-value mono" id="success-team-id">SQLB-2026-0000</strong>
+                    <button type="button" id="copy-team-id-btn" class="btn btn-ghost btn-xs mono">Copy ID</button>
+                  </div>
+                </div>
+
+                <dl class="slip-meta" id="success-meta-list"></dl>
+              </div>
+
+              <div class="success-qr-wrap">
+                <img id="success-qr-img" src="" alt="Team Check-in QR Code" width="180" height="180" class="qr-img">
+                <span class="qr-caption mono">Scan at Venue Check-in</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-actions no-print">
+            <button type="button" id="download-slip-btn" class="btn btn-primary">🖨️ Download Team Slip</button>
+            <button type="button" id="register-another-btn" class="btn btn-ghost">Register Another Team</button>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="registration-form" class="reg-form glass-card" novalidate>
+          <!-- Section A: Team Info -->
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend mono">01. Team Information</legend>
+
+            <div class="form-grid">
+              <div class="field floating-field span-2">
+                <input type="text" id="teamName" name="teamName" placeholder=" " required minlength="3" maxlength="30" autocomplete="off">
+                <label for="teamName">Team Name *</label>
+                <span class="field-hint">3–30 characters (letters, numbers, spaces, hyphens). Must be unique.</span>
+                <span class="error-msg" id="err-teamName" role="alert"></span>
+              </div>
+
+              <div class="field span-2">
+                <span class="group-label" id="track-group-label">Competition Track *</span>
+                <div class="radio-cards" role="radiogroup" aria-labelledby="track-group-label">
+                  <label class="radio-card">
+                    <input type="radio" name="track" value="Speed Query Battle" required>
+                    <span class="radio-card-box">
+                      <strong>⚡ Speed Query Battle</strong>
+                      <small>Live query sprint</small>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="track" value="Database Design" required>
+                    <span class="radio-card-box">
+                      <strong>🗂️ Database Design</strong>
+                      <small>Schema &amp; defense</small>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="track" value="Both" required>
+                    <span class="radio-card-box">
+                      <strong>🔥 Both Tracks</strong>
+                      <small>Full contest pass</small>
+                    </span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-track" role="alert"></span>
+              </div>
+
+              <div class="field span-2">
+                <span class="group-label" id="bracket-group-label">Contest Bracket *</span>
+                <div class="radio-cards radio-cards-2" role="radiogroup" aria-labelledby="bracket-group-label">
+                  <label class="radio-card">
+                    <input type="radio" name="bracket" value="Beginner (1st–2nd yr)" required>
+                    <span class="radio-card-box">
+                      <strong>Beginner (1st–2nd yr)</strong>
+                      <small>Eligible for Best Fresher Award</small>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="bracket" value="Advanced (3rd–4th yr)" required>
+                    <span class="radio-card-box">
+                      <strong>Advanced (3rd–4th yr)</strong>
+                      <small>Senior undergraduate bracket</small>
+                    </span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-bracket" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="text" id="university" name="university" list="university-list" placeholder=" " required autocomplete="organization">
+                <label for="university">University *</label>
+                <datalist id="university-list"></datalist>
+                <span class="error-msg" id="err-university" role="alert"></span>
+              </div>
+
+              <div class="field floating-field select-field">
+                <select id="department" name="department" required>
+                  <option value="" disabled selected>Select department</option>
+                </select>
+                <label for="department">Department *</label>
+                <span class="error-msg" id="err-department" role="alert"></span>
+              </div>
+
+              <div class="field floating-field select-field">
+                <select id="sqlDialect" name="sqlDialect" required>
+                  <option value="" disabled selected>Select preferred SQL dialect</option>
+                </select>
+                <label for="sqlDialect">Preferred SQL Dialect *</label>
+                <span class="error-msg" id="err-sqlDialect" role="alert"></span>
+              </div>
+
+              <div class="field floating-field select-field">
+                <select id="tshirtSize" name="tshirtSize" required>
+                  <option value="" disabled selected>Select T-shirt size (all members)</option>
+                </select>
+                <label for="tshirtSize">T-Shirt Size (Team) *</label>
+                <span class="error-msg" id="err-tshirtSize" role="alert"></span>
+              </div>
+
+              <div class="field floating-field span-2">
+                <input type="tel" id="emergencyContact" name="emergencyContact" placeholder=" " autocomplete="tel">
+                <label for="emergencyContact">Emergency Contact Phone (Optional, BD format)</label>
+                <span class="error-msg" id="err-emergencyContact" role="alert"></span>
+              </div>
+
+              <div class="field floating-field select-field">
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="Pay at Venue" selected>Pay at Venue</option>
+                </select>
+                <label for="paymentMethod">Payment Method (Fee: BDT 300/team)</label>
+                <span class="field-hint" id="payment-hint">Merchant: 01711-000202 (bKash/Nagad/Rocket) or pay at venue</span>
+                <span class="error-msg" id="err-paymentMethod" role="alert"></span>
+              </div>
+
+              <div class="field floating-field" id="trx-field-wrap">
+                <input type="text" id="paymentTrxId" name="paymentTrxId" placeholder=" " maxlength="20" autocomplete="off">
+                <label for="paymentTrxId">Transaction ID / TrxID (for bKash/Nagad/Rocket)</label>
+                <span class="error-msg" id="err-paymentTrxId" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section B: Team Leader -->
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend mono">02. Team Leader (Required)</legend>
+            <div class="form-grid">
+              <div class="field floating-field">
+                <input type="text" id="leaderName" name="leaderName" placeholder=" " required autocomplete="name">
+                <label for="leaderName">Leader Full Name *</label>
+                <span class="error-msg" id="err-leaderName" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="email" id="leaderEmail" name="leaderEmail" placeholder=" " required autocomplete="email">
+                <label for="leaderEmail">Leader Email Address *</label>
+                <span class="field-hint">Gmail or university email (@gmail.com, @*.ac.bd, @*.edu.bd)</span>
+                <span class="error-msg" id="err-leaderEmail" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="tel" id="leaderPhone" name="leaderPhone" placeholder=" " required autocomplete="tel">
+                <label for="leaderPhone">Leader Phone (BD) *</label>
+                <span class="field-hint">Auto-formats to +880 1XXX-XXXXXX</span>
+                <span class="error-msg" id="err-leaderPhone" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="text" id="leaderStudentId" name="leaderStudentId" placeholder=" " required>
+                <label for="leaderStudentId">Leader Student ID *</label>
+                <span class="error-msg" id="err-leaderStudentId" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section C: Team Members -->
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend mono">03. Team Members (Min 2, Max 3 Total incl. Leader)</legend>
+
+            <h4 class="sub-legend">Member 2 (Required)</h4>
+            <div class="form-grid form-grid-3">
+              <div class="field floating-field">
+                <input type="text" id="member2Name" name="member2Name" placeholder=" " required>
+                <label for="member2Name">Member 2 Full Name *</label>
+                <span class="error-msg" id="err-member2Name" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="email" id="member2Email" name="member2Email" placeholder=" " required>
+                <label for="member2Email">Member 2 Email *</label>
+                <span class="error-msg" id="err-member2Email" role="alert"></span>
+              </div>
+
+              <div class="field floating-field">
+                <input type="text" id="member2StudentId" name="member2StudentId" placeholder=" " required>
+                <label for="member2StudentId">Member 2 Student ID *</label>
+                <span class="error-msg" id="err-member2StudentId" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="member3-toggle-row">
+              <label class="toggle-switch">
+                <input type="checkbox" id="includeMember3" name="includeMember3">
+                <span class="toggle-slider" aria-hidden="true"></span>
+                <span class="toggle-label">Add 3rd Team Member (Optional)</span>
+              </label>
+            </div>
+
+            <div id="member3-fields" class="member3-fields hidden" aria-hidden="true">
+              <h4 class="sub-legend">Member 3 (Optional)</h4>
+              <div class="form-grid form-grid-3">
+                <div class="field floating-field">
+                  <input type="text" id="member3Name" name="member3Name" placeholder=" ">
+                  <label for="member3Name">Member 3 Full Name *</label>
+                  <span class="error-msg" id="err-member3Name" role="alert"></span>
+                </div>
+
+                <div class="field floating-field">
+                  <input type="email" id="member3Email" name="member3Email" placeholder=" ">
+                  <label for="member3Email">Member 3 Email *</label>
+                  <span class="error-msg" id="err-member3Email" role="alert"></span>
+                </div>
+
+                <div class="field floating-field">
+                  <input type="text" id="member3StudentId" name="member3StudentId" placeholder=" ">
+                  <label for="member3StudentId">Member 3 Student ID *</label>
+                  <span class="error-msg" id="err-member3StudentId" role="alert"></span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section D: Agreements -->
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend mono">04. Agreements</legend>
+            <div class="checkbox-stack">
+              <div class="checkbox-field">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="agreeRules" name="agreeRules" required>
+                  <span>I agree to the SQL Battle 2026 contest rules and code of conduct *</span>
+                </label>
+                <span class="error-msg" id="err-agreeRules" role="alert"></span>
+              </div>
+
+              <div class="checkbox-field">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="agreeEnrolled" name="agreeEnrolled" required>
+                  <span>I confirm all team members are currently enrolled university students *</span>
+                </label>
+                <span class="error-msg" id="err-agreeEnrolled" role="alert"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <span class="draft-status mono" id="draft-status" aria-live="polite">Auto-save enabled</span>
+            <div class="form-footer-actions">
+              <button type="button" id="reset-form-btn" class="btn btn-ghost">Clear Draft</button>
+              <button type="submit" id="submit-reg-btn" class="btn btn-primary btn-lg">
+                <span class="btn-text">Submit Registration</span>
+                <span class="spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">// FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="section-title">Everything You Need to Know</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Who is eligible to participate in SQL Battle 2026?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Any currently enrolled undergraduate student at a recognized university in Bangladesh may join. Teams consist of 2 or 3 members (all members should carry valid university ID cards on contest day).</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can we form a cross-university or cross-department team?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Cross-department teams from the same university are welcome! For inter-university ranking fairness, all members of a team must belong to the same university.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which SQL dialects are supported in the Speed Query Battle?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Our automated judge runs PostgreSQL 16 and MySQL 8.0 containers. Standard ANSI SQL (CTEs, window functions, joins) works seamlessly in both. Let us know your preference during registration.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can a team compete in both Speed Query Battle and Database Design?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Yes! Select "Both" under Track. The two tracks are scheduled in separate time slots so teams can compete in both without overlap.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does the Best Fresher Team award work?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Teams where all members are in their 1st or 2nd year should select the "Beginner (1st–2nd yr)" bracket. The highest-ranked Beginner team receives the Best Fresher Team prize even if they also place on the main podium.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which email addresses are accepted during registration?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>We accept Gmail and verified-style university email domains, including .ac.bd and .edu.bd. Personal providers such as Yahoo, Outlook, and disposable email services are not accepted.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do we need to bring our own laptops?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Lab workstations pre-configured with PostgreSQL, MySQL, DBeaver, and draw.io will be provided on site for Speed Query Battle. Teams may bring one laptop for the Database Design presentation round.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SPONSORS STRIP -->
+    <section class="section sponsors-section" aria-label="Technology Partners and Sponsors">
+      <div class="container reveal">
+        <p class="sponsors-label mono">POWERED BY &amp; TECHNOLOGY PARTNERS</p>
+        <div class="sponsors-strip">
+          <div class="sponsor-logo mono">MySQL</div>
+          <div class="sponsor-logo mono">PostgreSQL</div>
+          <div class="sponsor-logo mono">MongoDB</div>
+          <div class="sponsor-logo mono">SQLite</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" width="32" height="32">
+          <span class="brand-text">SQL Battle <span class="brand-year">2026</span></span>
+        </div>
+        <p class="footer-note">Organized by the University Data Science &amp; Database Engineering Society. Open to undergraduate teams nationwide.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading mono">Contact</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:info@uftb.ac.bd">info@uftb.ac.bd</a></li>
+          <li><a href="tel:+8809666775534">09666775534</a></li>
+          <li>Kaliakair, Gazipur-1750, Bangladesh</li>
+          <li><a href="https://uftb.ac.bd/" target="_blank" rel="noopener">uftb.ac.bd</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading mono">Community</h3>
+        <ul class="footer-links">
+          <li><a href="#register">Team Registration</a></li>
+          <li><a href="#sample">Practice Query</a></li>
+          <li><a href="#faq">Contest Rules &amp; FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 SQL Battle Organizing Committee. All rights reserved.</p>
+      <p class="mono">Built with pure HTML5, CSS3 &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- 10. HIDDEN JUDGE PANEL PILL -->
+  <button type="button" id="judge-pill-btn" class="judge-pill mono" aria-label="Open Judge Panel">
+    🔐 Judge Panel
+  </button>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="admin-login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card modal-sm glass-card">
+      <div class="modal-header">
+        <h2 id="login-modal-title" class="modal-title">🔐 Judge Panel Login</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="admin-login-modal" aria-label="Close login modal">&times;</button>
+      </div>
+      <form id="admin-login-form" class="modal-body" novalidate>
+        <div class="field floating-field">
+          <input type="text" id="admin-username" name="username" placeholder=" " required autocomplete="username">
+          <label for="admin-username">Username</label>
+        </div>
+        <div class="field floating-field">
+          <input type="password" id="admin-password" name="password" placeholder=" " required autocomplete="current-password">
+          <label for="admin-password">Password</label>
+        </div>
+        <span class="error-msg" id="admin-login-error" role="alert"></span>
+        <button type="submit" class="btn btn-primary btn-block">Authenticate</button>
+        <p class="login-hint mono">Demo: judge / sqlbattle2026</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. ADMIN DASHBOARD OVERLAY -->
+  <div id="admin-dashboard" class="admin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="admin-dash-title">
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <div class="admin-brand">
+          <span class="mono admin-badge">JUDGE PANEL</span>
+          <h2 id="admin-dash-title">SQL Battle 2026 Admin</h2>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" id="admin-close-btn" class="btn btn-ghost btn-sm">Back to Site</button>
+          <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Admin Dashboard Sections">
+        <button type="button" class="admin-tab active" role="tab" aria-selected="true" data-tab="teams">📋 Teams</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="announcements">📢 Announcements</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="export-import">⇄ Export / Import</button>
+      </nav>
+
+      <div class="admin-content">
+        <!-- TAB 1: TEAMS -->
+        <section id="tab-teams" class="admin-tab-panel active" role="tabpanel">
+          <div class="admin-stats-grid" id="admin-stats-bar">
+            <!-- Rendered by admin.js -->
+          </div>
+
+          <div class="admin-breakdown-bar" id="admin-breakdown-bar"></div>
+
+          <div class="admin-toolbar">
+            <div class="search-wrap">
+              <label for="admin-search" class="sr-only">Search teams</label>
+              <input type="search" id="admin-search" class="admin-input" placeholder="Search team name, email, university, or ID...">
+            </div>
+            <div class="filter-row">
+              <select id="filter-track" class="admin-select" aria-label="Filter by Track">
+                <option value="">All Tracks</option>
+                <option value="Speed Query Battle">Speed Query Battle</option>
+                <option value="Database Design">Database Design</option>
+                <option value="Both">Both</option>
+              </select>
+              <select id="filter-bracket" class="admin-select" aria-label="Filter by Bracket">
+                <option value="">All Brackets</option>
+                <option value="Beginner (1st–2nd yr)">Beginner (1st–2nd yr)</option>
+                <option value="Advanced (3rd–4th yr)">Advanced (3rd–4th yr)</option>
+              </select>
+              <select id="filter-university" class="admin-select" aria-label="Filter by University">
+                <option value="">All Universities</option>
+              </select>
+              <select id="filter-status" class="admin-select" aria-label="Filter by Status">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bulk-bar">
+            <span class="mono bulk-count" id="bulk-selected-count">0 selected</span>
+            <div class="bulk-actions">
+              <button type="button" id="bulk-approve-pending-btn" class="btn btn-ghost btn-xs">✅ Approve All Pending</button>
+              <button type="button" id="bulk-delete-selected-btn" class="btn btn-ghost btn-xs">🗑 Delete Selected</button>
+              <button type="button" id="bulk-clear-all-btn" class="btn btn-danger btn-xs">⚠ Clear All</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table" aria-label="Registered Teams">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="select-all-teams" aria-label="Select all visible teams"></th>
+                  <th>Team ID</th>
+                  <th>Team Name</th>
+                  <th>Track</th>
+                  <th>University</th>
+                  <th>Members</th>
+                  <th>Leader Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-teams-tbody">
+                <!-- Populated with HTML-escaped cells by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: ANNOUNCEMENTS -->
+        <section id="tab-announcements" class="admin-tab-panel hidden" role="tabpanel">
+          <div class="broadcast-grid">
+            <div class="broadcast-composer glass-card">
+              <h3 class="panel-heading">Compose Broadcast</h3>
+
+              <div id="emailjs-manual-banner" class="warning-banner hidden">
+                <strong>Manual Mode Active:</strong> EmailJS credentials are not configured in <code>config.js</code>. Clicking Send will open a <code>mailto:</code> BCC draft and provide copy tools.
+              </div>
+
+              <div class="field">
+                <label for="bc-title" class="static-label">Announcement Title *</label>
+                <input type="text" id="bc-title" class="admin-input" placeholder="e.g. Room Allocation &amp; Reporting Time">
+              </div>
+
+              <div class="field">
+                <label for="bc-message" class="static-label">Message Body *</label>
+                <textarea id="bc-message" class="admin-textarea" rows="5" placeholder="Write your announcement for participating teams..."></textarea>
+              </div>
+
+              <div class="field">
+                <span class="static-label">Recipients</span>
+                <div class="bc-radio-grid" id="bc-recipient-radios">
+                  <label><input type="radio" name="bcRecipient" value="all" checked> All</label>
+                  <label><input type="radio" name="bcRecipient" value="leaders"> Leaders Only</label>
+                  <label><input type="radio" name="bcRecipient" value="approved"> Approved</label>
+                  <label><input type="radio" name="bcRecipient" value="pending"> Pending</label>
+                  <label><input type="radio" name="bcRecipient" value="track"> By Track</label>
+                  <label><input type="radio" name="bcRecipient" value="university"> By University</label>
+                  <label><input type="radio" name="bcRecipient" value="custom"> Custom</label>
+                </div>
+              </div>
+
+              <div id="bc-subfilter-wrap" class="field hidden">
+                <label for="bc-subfilter" class="static-label" id="bc-subfilter-label">Select Value</label>
+                <select id="bc-subfilter" class="admin-select"></select>
+              </div>
+
+              <div id="bc-custom-wrap" class="field hidden">
+                <label for="bc-custom-input" class="static-label">Custom Team IDs or Emails (comma-separated)</label>
+                <input type="text" id="bc-custom-input" class="admin-input" placeholder="SQLB-2026-1001, someone@gmail.com">
+              </div>
+
+              <div class="field">
+                <span class="static-label">Channels</span>
+                <div class="bc-channel-row">
+                  <label class="custom-checkbox"><input type="checkbox" id="bc-ch-email" checked> <span>Email</span></label>
+                  <label class="custom-checkbox"><input type="checkbox" id="bc-ch-sms" checked> <span>SMS (Manual Bulk Helper)</span></label>
+                </div>
+              </div>
+
+              <div class="bc-preview mono" id="bc-live-preview">
+                Will send to 0 emails, 0 phones
+              </div>
+
+              <div class="bc-actions">
+                <button type="button" id="bc-send-btn" class="btn btn-primary">🚀 Send Now</button>
+                <button type="button" id="bc-copy-emails-btn" class="btn btn-ghost btn-sm">Copy all emails</button>
+                <button type="button" id="bc-mailto-btn" class="btn btn-ghost btn-sm">Open mailto: BCC</button>
+              </div>
+
+              <div class="sms-helper-box">
+                <div class="sms-helper-header">
+                  <strong class="mono">SMS Bulk Export Helper</strong>
+                  <div class="sms-helper-btns">
+                    <button type="button" id="bc-copy-phones-btn" class="btn btn-ghost btn-xs">Copy all phone numbers</button>
+                    <button type="button" id="bc-copy-sms-bundle-btn" class="btn btn-ghost btn-xs">Copy message + numbers</button>
+                  </div>
+                </div>
+                <p class="sms-note">SMS requires backend proxy (see README). Copy and paste into SSLWireless / BulkSMSBD / Twilio.</p>
+              </div>
+            </div>
+
+            <div class="broadcast-history glass-card">
+              <div class="history-header">
+                <h3 class="panel-heading">Broadcast History</h3>
+                <button type="button" id="clear-history-btn" class="btn btn-ghost btn-xs">Clear History</button>
+              </div>
+              <div id="bc-history-list" class="history-list">
+                <!-- Populated by admin.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: EXPORT / IMPORT -->
+        <section id="tab-export-import" class="admin-tab-panel hidden" role="tabpanel">
+          <div class="ei-grid">
+            <!-- Export Panel -->
+            <div class="ei-card glass-card">
+              <h3 class="panel-heading">Export Registrations</h3>
+              <p class="ei-desc">Download team data in CSV, JSON, or Excel-compatible (.xls) format with full leader and member columns.</p>
+
+              <div class="export-row">
+                <label for="export-format-select" class="sr-only">Export Format</label>
+                <select id="export-format-select" class="admin-select">
+                  <option value="csv">Export CSV (All Teams)</option>
+                  <option value="json">Export JSON (All Teams)</option>
+                  <option value="xls">Export Excel (.xls via HTML table)</option>
+                  <option value="filtered-csv">Export Filtered View (CSV)</option>
+                </select>
+                <button type="button" id="run-export-btn" class="btn btn-primary">⬇ Download Export</button>
+              </div>
+
+              <div class="ei-meta mono" id="export-summary-note">
+                Ready to export 0 teams.
+              </div>
+            </div>
+
+            <!-- Import Panel -->
+            <div class="ei-card glass-card">
+              <div class="ei-card-head">
+                <h3 class="panel-heading">Import Teams (.csv / .json)</h3>
+                <button type="button" id="download-csv-template-btn" class="btn btn-ghost btn-xs">⬇ Download CSV Template</button>
+              </div>
+
+              <div id="import-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop CSV or JSON file here or click to browse">
+                <input type="file" id="import-file-input" accept=".csv,.json,text/csv,application/json" hidden>
+                <div class="dropzone-icon" aria-hidden="true">📂</div>
+                <p><strong>Drag &amp; drop</strong> a <code>.csv</code> or <code>.json</code> file here, or <span class="accent-text">click to browse</span></p>
+                <span class="dropzone-sub mono">Validated with PapaParse &bull; Auto-generates Team IDs</span>
+              </div>
+
+              <div class="import-options-row">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="import-default-approved" checked>
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-label">Default status for imports: <strong id="import-status-label">approved</strong></span>
+                </label>
+              </div>
+
+              <div id="import-preview-wrap" class="import-preview-wrap hidden">
+                <div class="import-preview-head">
+                  <span class="mono" id="import-preview-stats">0 valid, 0 invalid</span>
+                  <div class="import-preview-actions">
+                    <button type="button" id="cancel-import-btn" class="btn btn-ghost btn-xs">Cancel</button>
+                    <button type="button" id="confirm-import-btn" class="btn btn-primary btn-sm">Import 0 valid teams (0 skipped)</button>
+                  </div>
+                </div>
+                <div class="table-wrap import-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Row</th>
+                        <th>Team Name</th>
+                        <th>University</th>
+                        <th>Leader Email</th>
+                        <th>Phone</th>
+                        <th>Validation</th>
+                      </tr>
+                    </thead>
+                    <tbody id="import-preview-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM DETAIL MODAL -->
+  <div id="team-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="team-detail-title">
+    <div class="modal-card modal-md glass-card">
+      <div class="modal-header">
+        <h2 id="team-detail-title" class="modal-title">Team Details</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="team-detail-modal" aria-label="Close team details">&times;</button>
+      </div>
+      <div id="team-detail-body" class="modal-body"></div>
+      <div id="team-detail-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (replaces native confirm/prompt) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-sm glass-card">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="confirm-modal" aria-label="Close confirmation">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message"></p>
+        <div id="confirm-type-wrap" class="field hidden">
+          <label for="confirm-type-input" class="static-label">Type <strong class="mono error-text" id="confirm-required-word">DELETE</strong> to confirm</label>
+          <input type="text" id="confirm-type-input" class="admin-input mono" autocomplete="off">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-primary btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM STATUS & SLIP LOOKUP MODAL -->
+  <div id="status-lookup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="status-lookup-title">
+    <div class="modal-card modal-sm glass-card">
+      <div class="modal-header">
+        <h2 id="status-lookup-title" class="modal-title">🔍 Check Registration Status</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="status-lookup-modal" aria-label="Close status lookup">&times;</button>
+      </div>
+      <form id="status-lookup-form" class="modal-body" novalidate>
+        <div class="field floating-field">
+          <input type="text" id="status-lookup-query" placeholder=" " required autocomplete="off">
+          <label for="status-lookup-query">Team ID (SQLB-2026-XXXX) or Leader Gmail</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Check Status</button>
+        <div id="status-lookup-result" class="hidden"></div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

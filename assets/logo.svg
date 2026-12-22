@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="SQL Battle 2026 Logo">
+  <defs>
+    <linearGradient id="sqlb-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ff9d"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0a0e1a" stroke="url(#sqlb-grad)" stroke-width="2"/>
+  <ellipse cx="22" cy="14" rx="11" ry="4.5" stroke="url(#sqlb-grad)" stroke-width="2.2"/>
+  <path d="M11 14v10c0 2.5 4.9 4.5 11 4.5 1.8 0 3.5-.2 5-.5" stroke="url(#sqlb-grad)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M11 24v9c0 2.5 4.9 4.5 11 4.5 1.2 0 2.4-.1 3.5-.3" stroke="url(#sqlb-grad)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M33 14v5" stroke="url(#sqlb-grad)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M34 21l-6.5 9.5h5.2L30 39l9-11h-5.3L34 21z" fill="url(#sqlb-grad)"/>
+</svg>

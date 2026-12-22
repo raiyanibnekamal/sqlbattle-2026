@@ -194,11 +194,11 @@ macOS: Cmd + Shift + J
 
 ## Judge Panel
 
-The demo credentials are:
+The admin credentials are:
 
 ```text
-Username: judge
-Password: sqlbattle2026
+Username: raiyanibnekamal
+Password: raiyAn@123
 ```
 
 Open the panel using the keyboard shortcut or the browser panel control. Replace the demo hash and implement server-side authentication before using the application for a real public contest.

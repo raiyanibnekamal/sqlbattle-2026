@@ -36,10 +36,10 @@
      */
     CONTEST_DATE: DEFAULT_CONTEST_DATE.toISOString(),
     /**
-     * SHA-256 hex digest of "judge:sqlbattle2026" (username:password).
+     * SHA-256 hex digest of "raiyanibnekamal:raiyAn@123" (username:password).
      * Never store plaintext credentials here. See README.md for regeneration commands.
      */
-    ADMIN_CREDS_HASH: '62d8e06bec9ab8c813e34a5cbf9f42f63e0f229eedd0c5bc2e1b4c590ab990fd',
+    ADMIN_CREDS_HASH: '62c971efbfc3b51f535e31891131d2a947bbac8c827d04789a00bfc97cac165a',
     EMAILJS,
     MAX_TEAMS: 100,
     PRIZE_POOL_DISPLAY: 'BDT 65,000+',
